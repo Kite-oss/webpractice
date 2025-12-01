@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebDev - Developers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ========================================= */
+        /* === 1. BASE STYLES / RESET === */
+        /* ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #444; 
+            background-color: #f9f9f9; 
+        }
+
+        .container {
+            width: 90%; 
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ========================================= */
+        /* === 2. HEADER (Consistent with other pages) === */
+        /* ========================================= */
+        .main-header {
+            background: linear-gradient(to right, #ffffff, #f06000); /* Orange/White Gradient */
+            color: #444; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px; 
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 15px;
+        }
+
+        .logo { 
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: #333; 
+        }
+
+        .logo-icon {
+            color: #333; 
+            margin-right: 5px;
+            font-size: 32px;
+        }
+        
+        /* NAVIGATION BAR within the header */
+        .main-nav ul {
+            display: flex;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .main-nav li {
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        .main-nav a {
+            display: block;
+            padding: 5px 0;
+            color: #444;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom 0.3s, color 0.3s;
+        }
+
+        /* Active Link Styling */
+        .main-nav a:hover,
+        .main-nav a.active-link { 
+            color: #f06000;
+            border-bottom: 2px solid #f06000;
+        }
+        
+        /* Page Title */
+        .page-title-section {
+            max-width: 1100px;
+            margin: 0 auto 30px;
+            padding: 0 15px; 
+        }
+
+        .page-title-section h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #555;
+            margin: 0;
+            border-left: 5px solid #f06000; 
+            padding-left: 15px;
+        }
+        
+        /* ========================================= */
+        /* === 3. DEVELOPER CARD STYLING (FIXED IMAGE) === */
+        /* ========================================= */
+        .team-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px 40px; 
+        }
+
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Card Styling */
+        .card {
+            background: white;
+            border-radius: 4px;
+            padding: 20px; 
+            text-align: left;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Image Layout (Single Column) */
+        .photo-container {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* *** FIX for Square Photo Container *** */
+        .photo-wrap {
+            width: 200px; /* Set a specific width */
+            height: 200px; /* Ensure height matches width for a perfect square */
+            overflow: hidden;
+            border-radius: 4px;
+            position: relative; 
+            cursor: pointer;
+            /* Center the square in the middle of the card's width */
+            margin-left: auto; 
+            margin-right: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* ************************************** */
+
+
+        .photo-wrap img {
+            width: 100%;
+            height: 100%;
+            
+            /* AYOS: Gumamit ng 'cover' para punuin ang box at hayaan lang ma-crop (walang white space) */
+            object-fit: cover; 
+            background-color: transparent; 
+
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        /* Base states: Main pic on top, Meme pic hidden at the back */
+        .photo-main { 
+            opacity: 1; 
+            z-index: 2; 
+        } 
+        .photo-hover { 
+            opacity: 0; 
+            z-index: 1; 
+        }
+
+        /* HOVER EFFECT: Meme photo will appear, Main photo will disappear */
+        .photo-wrap:hover .photo-main {
+            transform: scale(1.05);
+            opacity: 0; 
+            z-index: 1; 
+        }
+        .photo-wrap:hover .photo-hover {
+            transform: scale(1.05);
+            opacity: 1; 
+            z-index: 2; 
+        }
+        
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            font-size: 10px;
+            padding: 2px 5px;
+            border-radius: 0 4px 0 0;
+            z-index: 3; 
+        }
+
+        /* Name and Details */
+        .name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333; 
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            text-align: center; /* Center Name */
+        }
+
+        .details {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.5;
+            text-align: left; /* Keep details aligned left */
+        }
+
+        .details p {
+            margin: 8px 0;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #444;
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.85rem;
+        }
+
+        .details a {
+            color: #007bff;
+            transition: color 0.2s;
+            word-break: break-all;
+        }
+
+        .details a:hover {
+            color: #f06000;
+            text-decoration: underline;
+        }
+
+        .section-separator {
+            padding-top: 10px;
+            margin-top: 10px;
+            border-top: 1px dashed #ddd;
+        }
+
+        /* ========================================= */
+        /* === 4. FOOTER STYLES (Added for completeness) === */
+        /* ========================================= */
+        .main-footer {
+            background-color: #333;
+            color: #bbb;
+            padding: 20px 0;
+            margin-top: 50px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .main-footer .container {
+            padding: 0 15px;
+        }
+
+    </style>
+</head>
+
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-layer-group"></i></div>
+                <span class="logo-text">WebDev</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li> 
+                    <li><a href="#">Features</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#" class="active-link">Developers</a></li> 
+                    <li><a href="#">Shop</a></li> 
+                    <li><a href="#"><i class="fas fa-search"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <div class="page-title-section">
+            <h1>Our Team of Developers</h1>
+        </div>
+
+        <section class="team-container">
+            <div class="team">
+                
+                <div class="card">
+                    <div class="photo-container">
+                        <div class="photo-wrap">
+                            <img src="Magbuhos.jpg" class="photo-main" alt="Magbuhos Main Photo" />
+                            <img src="Magbuhos_meme.jpg" class="photo-hover" alt="Magbuhos Hover Photo" />
+                            <span class="photo-label">photo main</span>
+                        </div>
+                    </div>
+                    <div class="name">Magbuhos, Johnmichael R, "boo, magbu idol magbu"</div>
+                    <div class="details">
+                        <p><span class="label">Birthday:</span> February 1 (19 years old)</p>
+                        <p><span class="label">Facebook:</span> <a href="https://www.facebook.com/johnmichael.magbuhos.2024/" target="_blank">Johnmichael Magbuhos</a></p>
+                        <p class="section-separator"><span class="label">About:</span><br> Ako si magbu isa akong blogger na sana balang araw makilala ako ng maraming tao at sana marami din saaking mag mahal na mga taga hanga bilang isang blogger.</p>
+                        <p class="section-separator"><span class="label">If you were food, what would you be and how would you like to be eaten, and why?</span><br> Pandesal kasi sa bawat tingin mo sa pandesal ko parang kinakain mo na ako.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="photo-container">
+                        <div class="photo-wrap">
+                            <img src="cloma.jpg" class="photo-main" alt="Cloma Main Photo" />
+                            <img src="cloma_meme.jpg" class="photo-hover" alt="Cloma Hover Photo" />
+                            <span class="photo-label">photo main</span>
+                        </div>
+                    </div>
+                    <div class="name">Lawrence Anthony V. Cloma "Renz"</div>
+                    <div class="details">
+                        <p><span class="label">Birthday:</span> June 13 (20 years old)</p>
+                        <p><span class="label">Facebook:</span> <a href="https://www.facebook.com/itsme.lawrence13" target="_blank">Lawrence Villena Cloma</a></p>
+                        <p class="section-separator"><span class="label">About: </span><br>
+                        A down-to-earth student who's engaged about IT Industry, and also loves to ride his motorcycle to relieve stress.</p>
+                        <p class="section-separator"><span class="label">If you were food, what would you be and how would you like to be eaten, and why?</span><br>
+                        It would be pizza, because everyone wants a slice of me.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="photo-container">
+                        <div class="photo-wrap">
+                            <img src="dacanay.jpg" class="photo-main" alt="Dacanay Main Photo" />
+                            <img src="dacanay_meme.jpg" class="photo-hover" alt="Dacanay Hover Photo" />
+                            <span class="photo-label">photo main</span>
+                        </div>
+                    </div>
+                    <div class="name">Keith Elliot P. Dacanay "Kei"</div>
+                    <div class="details">
+                        <p><span class="label">Birthday:</span> March 25 (24 years old)</p>
+                        <p><span class="label">Facebook:</span> <a href="https://www.facebook.com/kei.dacanay.1/" target="_blank">Kei Dacanay</a></p>
+                        <p class="section-separator"><span class="label">About:</span><br>
+                        A loyal and hard working student who is passionate about coding, gaming takes most of his time though.</p>
+                        <p class="section-separator"><span class="label">If you were food, what would you be and how would you like to be eaten, and why?</span><br>
+                        Ice cream that's been left in the freezer for a week, because I want them to take their time with me.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="photo-container">
+                        <div class="photo-wrap">
+                            <img src="Ocaya.jpg" class="photo-main" alt="Ocaya Main Photo" />
+                            <img src="Ocaya_meme.jpg" class="photo-hover" alt="Ocaya Hover Photo" />
+                            <span class="photo-label">photo main</span>
+                        </div>
+                    </div>
+                    <div class="name">Ernest L. Ocaya "kulot, Fukuda, Nest"</div>
+                    <div class="details">
+                        <p><span class="label">Birthday:</span> July 16 (21 years old)</p>
+                        <p><span class="label">Facebook:</span> <a href="https://www.facebook.com/share/1Erg7mjXCV/" target="_blank">Ocaya Ernest</a></p>
+                        <p class="section-separator"><span class="label">About: </span><br>
+                        Kind student, cheerful, helpful, friendly, and above all fun to be with. </p>
+                        <p class="section-separator"><span class="label">If you were food, what would you be and how would you like to be eaten, and why?</span><br>
+                        Saging, why? Because babalatan mo muna bago kainin</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="photo-container">
+                        <div class="photo-wrap">
+                            <img src="cruz.jpg" class="photo-main" alt="Cruz Main Photo" />
+                            <img src="cruz_meme.jpg" class="photo-hover" alt="Cruz Hover Photo" />
+                            <span class="photo-label">photo main</span>
+                        </div>
+                    </div>
+                    <div class="name">Richard C. Cruz</div>
+                    <div class="details">
+                        <p><span class="label">Birthday:</span> November 6 (22 years old)</p>
+                        <p><span class="label">Facebook:</span> <a href="https://www.facebook.com/jackov.speed" target="_blank"> Richard Cruz</a></p>
+                        <p class="section-separator"><span class="label">About: </span><br>
+                        Mysterious, Fun, Friendly, Kind, and is still mostly unknown.</p>
+                        <p class="section-separator"><span class="label">If you were food, what would you be and how would you like to be eaten, and why?</span><br>
+                        Coffee, why? Because once na matikman mo, palagi mo na kong hahanapin, mapa hot man or iced depende sa mood, sweet pa rin. Sisipain lang lang kita para magising ka rin ng konte.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="photo-container">
+                        <div class="photo-wrap">
+                            <img src="malda.png" class="photo-main" alt="Malda Main Photo" />
+                            <img src="malda_meme.jpg" class="photo-hover" alt="Malda Hover Photo" />
+                            <span class="photo-label">photo main</span>
+                        </div>
+                    </div>
+                    <div class="name">Kentseth Wesley M. Malda "Wesley, Kent"</div>
+                    <div class="details">
+                        <p><span class="label">Birthday:</span> October 29 (20 years old)</p>
+                        <p><span class="label">Facebook:</span> <a href="https://www.facebook.com/kentseth.malda" target="_blank">Kentseth Malda</a></p>
+                        <p class="section-separator"><span class="label">About: </span><br>
+                        A passionate student focused on coding and development. My time is currently balanced between my programming endeavors, gaming, and essential house courses.</p>
+                        <p class="section-separator"><span class="label">If you were food, what would you be and how would you like to be eaten, and why?</span><br>
+                        Halo-Halo, Why? Because halo-haloin muna bago kainin. </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="photo-container">
+                        <div class="photo-wrap">
+                            <img src="Amoyo.jpg" class="photo-main" alt="Amoyo Main Photo" />
+                            <img src="Amoyo_meme.jpg" class="photo-hover" alt="Amoyo Hover Photo" />
+                            <span class="photo-label">photo main</span>
+                        </div>
+                    </div>
+                    <div class="name">Amoyo, Allyssa P., "Ally"</div>
+                    <div class="details">
+                        <p><span class="label">Birthday:</span> May 13 (22 years old)</p>
+                        <p><span class="label">Facebook:</span> <a href="https://www.facebook.com/alpha.238 " target="_blank">Amoyo, Allyssa</a></p>
+                        <p class="section-separator"><span class="label">About:</span><br>
+                        A woman with dreams in life and a strong determination to learn, especially in coding. I may be a fat woman, but I will nourish myself with knowledge for my skills and for the job I want someday.</p>
+                        <p class="section-separator"><span class="label">If you were food, what would you be and how would you like to be eaten, and why?</span><br>
+                        Mais para sa akin na di na nga ninanais at hindi rin ako namimiss</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="photo-container">
+                        <div class="photo-wrap">
+                            <img src="Papa.jpg" class="photo-main" alt="Papa Main Photo" />
+                            <img src="Papa_meme.jpg" class="photo-hover" alt="Papa Hover Photo" />
+                            <span class="photo-label">photo main</span>
+                        </div>
+                    </div>
+                    <div class="name">Harold James M. Papa "Haja"</div>
+                    <div class="details">
+                        <p><span class="label">Birthday:</span> October 23 (24 years old)</p>
+                        <p><span class="label">Facebook:</span> <a href="https://www.facebook.com/harold.mabanes/" target="_blank">Harold James</a></p>
+                        <p class="section-separator"><span class="label">About:</span><br>
+                        A humble and hard working student who's passionate about coding, although gaming and house courses takes his time mostly.</p>
+                        <p class="section-separator"><span class="label">If you were food, what would you be and how would you like to be eaten, and why?</span><br>
+                        Leftover Adobo, because the more they re-heat me, I became more tastier.</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 WebDev Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

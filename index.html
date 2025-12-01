@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDev - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #444; }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 0 15px; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+        .main-header { background: linear-gradient(to right, #ffffff 60%, #f06000 100%); color: #444; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .main-header .container { display: flex; justify-content: space-between; align-items: center; padding: 15px 15px; }
+        .logo { display: flex; align-items: center; font-size: 28px; font-weight: 900; color: #333; }
+        .logo-icon { color: #333; margin-right: 5px; font-size: 32px; }
+        .main-nav ul { display: flex; font-size: 1rem; font-weight: bold; color: #444; }
+        .main-nav li { margin-left: 25px; font-size: 15px; }
+        .main-nav a { display: block; padding: 5px 0; color: #444; border-bottom: 2px solid transparent; transition: border-bottom 0.3s, color 0.3s; }
+        .main-nav a:hover, .main-nav a.active-link { color: #f06000; border-bottom: 2px solid #f06000; }
+        .slider-area { position: relative; height: 400px; background-image: url('back.jpg'); background-size: cover; background-position: center center; color: white; overflow: hidden; margin-bottom: 30px; }
+        .slider-area::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.2); }
+        .slide-content { position: absolute; top: 50%; left: 15%; transform: translateY(-50%); z-index: 10; }
+        .slider-text h2 { font-size: 36px; margin-bottom: 10px; background-color: rgba(0, 0, 0, 0.5); display: inline-block; padding: 5px 10px; }
+        .slider-text p { font-size: 16px; background-color: rgba(0, 0, 0, 0.5); display: inline-block; padding: 2px 10px; margin-left: 5px; }
+        .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, 0.5); color: white; padding: 15px 10px; line-height: 1; z-index: 15; transition: background 0.3s; }
+        .slider-arrow:hover { background: rgba(0, 0, 0, 0.7); }
+        .slider-arrow.left { left: 0; border-radius: 0 3px 3px 0; }
+        .slider-arrow.right { right: 0; border-radius: 3px 0 0 3px; }
+        .featured-boxes { padding: 40px 0; background-color: #f9f9f9; text-align: center; }
+        .box-row { display: flex; justify-content: space-between; margin-bottom: 30px; gap: 30px; }
+        .box-row:last-child { margin-bottom: 0; }
+        .feature-box { flex-grow: 1; flex-basis: 0; background: white; padding: 30px 20px; border: 1px solid #eee; box-shadow: 0 1px 5px rgba(0,0,0,0.05); }
+        .box-row:last-child .feature-box { flex-basis: 25%; max-width: 25%; }
+        
+        /* --- MODIFIED ICON WRAP STYLES FOR IMAGE CONTAINERS --- */
+        .icon-wrap { 
+            width: 60px; 
+            height: 60px; 
+            margin: 0 auto 15px; 
+            border-radius: 50%; 
+            color: white; 
+            overflow: hidden; 
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .icon-wrap.red { background-color: #d9534f; } 
+        .icon-wrap.yellow { background-color: #f0ad4e; } 
+        .icon-wrap.green { background-color: #5cb85c; } 
+        .icon-wrap.grey { 
+            background-color: transparent; 
+            border: 1px solid #ddd; 
+            color: #444; /* Retained color for potential text fallback */
+        }
+        /* --- END MODIFIED STYLES --- */
+
+        .feature-box h3 { font-size: 16px; font-weight: bold; text-transform: uppercase; margin-bottom: 10px; }
+        .feature-box p { font-size: 13px; margin-bottom: 5px; }
+        .feature-box p b, .feature-box p strong { color: #f06000; font-weight: normal; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href= "#" class="logo">
+                <div class="logo-icon"><i class="fas fa-layer-group"></i></div>
+                <span class="logo-text">WebDev</span>
+            </a>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active-link">Home</a></li> 
+                    <li><a href="#">Features</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="developers.html">Developers</a></li>
+                    <li><a href="#">Shop</a></li> 
+                    <li><a href="#"><i class="fas fa-search"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="slider-area">
+            <div class="slide-content">
+                <div class="slider-text">
+                    <h2>Welcome BSIT 22005</h2>
+                    <p>A simple Slider that either fades or moves sideways.</p>
+                </div>
+            </div>
+            <a href="#" class="slider-arrow left"><i class="fas fa-chevron-left"></i></a>
+            <a href="#" class="slider-arrow right"><i class="fas fa-chevron-right"></i></a>
+        </div>
+
+        <section class="featured-boxes">
+            <div class="container">
+                <div class="box-row">
+                    <div class="feature-box">
+                        <div class="icon-wrap red"><img src="feature-1.png" alt="Intro Icon"></div> 
+                        <h3>Introduction </h3>
+                        <p>KAYO NA BAHALA MAGLAGAY.</p>
+                        <p class="small-text">DITO DIN</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon-wrap yellow"><img src="feature-2.png" alt="Fast Icon"></div>
+                        <h3>LIGHTNING FAST</h3>
+                        <p>EME EME</p>
+                        <p class="small-text">DITO  DIN EME EME</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="icon-wrap green"><img src="feature-3.png" alt="Green Icon"></div>
+                        <h3>GREEN POWER</h3>
+                        <p>ITO DIN</p>
+                    </div>
+                </div>
+
+                <div class="box-row">
+                    <div class="feature-box">
+                        <div class="icon-wrap grey"><img src="feature-4.png" alt="Mobile Icon"></div>
+                        <h3>MOBILE READY</h3>
+                        <p>DITO DIN</p>
+                        <p class="small-text">PWEDE NAMAN I DELETE TO</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="icon-wrap grey"><img src="feature-5.png" alt="SEO Icon"></div>
+                        <h3>SEO OPTIMIZED</h3>
+                        <p>DITO DIN</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="icon-wrap grey"><img src="feature-6.png" alt="Support Icon"></div>
+                        <h3>FREE SUPPORT</h3>
+                        <p>ISA PA TO</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="icon-wrap grey"><img src="feature-7.png" alt="Updates Icon"></div>
+                        <h3>UPDATES</h3>
+                        <p>ANTOK NA AKO</p>
+                        <p class="small-text">hahahAH</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
